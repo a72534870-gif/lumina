@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" id="meta-theme-color" />
+  <meta name="description" content="Plan, track, and analyze your New Year goals with daily streaks, multi-timeframe analytics, and peer comparisons." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lumina" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Lumina — Goals &amp; Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body>
+  <!-- Static GPU-Cached Aurora Mesh Background -->
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <!-- Celebratory Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ======================== AUTH VIEW ======================== -->
+  <section id="auth-view" class="auth-view">
+    <div class="auth-wrapper">
+      <!-- Left Showcase Panel -->
+      <div class="auth-hero glass-card">
+        <div class="brand-lockup">
+          <div class="brand-mark">
+            <svg viewBox="0 0 32 32" fill="none">
+              <defs>
+                <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6366f1" />
+                  <stop offset="1" stop-color="#3730a3" />
+                </linearGradient>
+              </defs>
+              <rect width="32" height="32" rx="10" fill="url(#brandGrad)" />
+              <path d="M16 6L18.7 13.3L26 16L18.7 18.7L16 26L13.3 18.7L6 16L13.3 13.3L16 6Z" fill="#fff" />
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">Lumina</span>
+            <span class="brand-tag">New Year Goals &amp; Analytics</span>
+          </div>
+        </div>
+
+        <h1 class="auth-title">
+          Turn daily check-ins into <span class="gradient-text">unstoppable momentum.</span>
+        </h1>
+        <p class="auth-subtitle">
+          Every goal paired with an all-dates calendar grid, automatic streak tracking, live multi-timeframe analytics, and color-coded peer comparisons.
+        </p>
+
+        <div class="auth-feature-pills">
+          <div class="feature-pill">
+            <span class="pill-dot" style="background:#6366f1"></span>
+            All-Dates Monthly Grid (Jan–Dec)
+          </div>
+          <div class="feature-pill">
+            <span class="pill-dot" style="background:#22c55e"></span>
+            Auto Streak &amp; Milestone Badges
+          </div>
+          <div class="feature-pill">
+            <span class="pill-dot" style="background:#0ea5e9"></span>
+            Multi-User Comparison Graph
+          </div>
+          <div class="feature-pill">
+            <span class="pill-dot" style="background:#eab308"></span>
+            Year-End "Wrapped" &amp; Export
+          </div>
+        </div>
+
+        <!-- Mini Visual Preview -->
+        <div class="auth-preview glass-inset">
+          <div class="preview-header">
+            <span class="preview-title">Live Momentum Preview</span>
+            <span class="preview-badge">🔥 24-day streak</span>
+          </div>
+          <div class="preview-bars">
+            <div class="pbar"><span style="height:52%;background:#3f3f46"></span></div>
+            <div class="pbar"><span style="height:68%;background:#52525b"></span></div>
+            <div class="pbar"><span style="height:45%;background:#3f3f46"></span></div>
+            <div class="pbar"><span style="height:82%;background:#4f46e5"></span></div>
+            <div class="pbar"><span style="height:74%;background:#52525b"></span></div>
+            <div class="pbar"><span style="height:92%;background:#6366f1"></span></div>
+            <div class="pbar"><span style="height:86%;background:#818cf8"></span></div>
+          </div>
+          <div class="preview-legend">
+            <span><i style="background:#6366f1"></i>You</span>
+            <span><i style="background:#0ea5e9"></i>Peer 1</span>
+            <span><i style="background:#22c55e"></i>Peer 2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Card -->
+      <div class="auth-card glass-card">
+        <div class="auth-theme-row">
+          <div class="segmented-control" id="auth-tabs">
+            <button type="button" class="seg-btn active" data-auth-tab="login">Sign In</button>
+            <button type="button" class="seg-btn" data-auth-tab="signup">Create Account</button>
+          </div>
+          <button type="button" class="icon-btn glass-chip" data-action="toggle-theme" title="Switch Dark / Light Theme">
+            <span class="theme-icon"></span>
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-identifier">Email or Username</label>
+            <div class="input-wrap">
+              <span class="input-icon">@</span>
+              <input id="login-identifier" type="text" placeholder="Enter your email or username" autocomplete="username" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrap">
+              <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="input-toggle" data-toggle-pass="login-password">Show</button>
+            </div>
+          </div>
+          <div class="form-row-between">
+            <label class="checkbox-label">
+              <input type="checkbox" id="login-remember" checked />
+              <span>Remember me</span>
+            </label>
+            <button type="button" class="text-link" id="open-reset-btn">Forgot password?</button>
+          </div>
+          <p id="login-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary btn-block">Sign In to Workspace</button>
+          <p class="auth-hint">New here? Switch to <strong>Create Account</strong> above to get started.</p>
+        </form>
+
+        <!-- Sign-Up Form -->
+        <form id="signup-form" class="auth-form hidden">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input id="signup-name" type="text" placeholder="e.g., Jordan Rivera" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-username">Unique Username</label>
+            <div class="input-wrap">
+              <span class="input-icon">@</span>
+              <input id="signup-username" type="text" placeholder="jordan_2026" pattern="[a-zA-Z0-9_]{3,20}" required />
+            </div>
+            <small id="username-status" class="field-hint">3–20 characters: letters, numbers, underscores.</small>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <input id="signup-email" type="email" placeholder="jordan@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="input-wrap">
+              <input id="signup-password" type="password" minlength="6" placeholder="Minimum 6 characters" autocomplete="new-password" required />
+              <button type="button" class="input-toggle" data-toggle-pass="signup-password">Show</button>
+            </div>
+          </div>
+          <p id="signup-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary btn-block">Create My Account</button>
+          <p class="auth-hint">Starts with a clean private workspace stored securely on your device.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== APP SHELL ======================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Glass Sidebar -->
+    <aside class="sidebar glass-panel">
+      <div class="sidebar-brand">
+        <div class="brand-mark sm">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="10" fill="url(#brandGrad)" />
+            <path d="M16 6L18.7 13.3L26 16L18.7 18.7L16 26L13.3 18.7L6 16L13.3 13.3L16 6Z" fill="#fff" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name sm">Lumina</span>
+          <span class="brand-year-pill" id="sidebar-year-label">2026</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button type="button" class="nav-item active" data-route="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-route="goals">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>My Goals</span>
+          <span class="nav-badge" id="nav-pending-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-route="analytics">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/>
+          </svg>
+          <span>Analytics Hub</span>
+        </button>
+        <button type="button" class="nav-item" data-route="compare">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Compare Users</span>
+        </button>
+        <button type="button" class="nav-item" data-route="profile">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>
+          </svg>
+          <span>Profile &amp; Settings</span>
+        </button>
+      </nav>
+
+      <!-- Wrapped Promo Card -->
+      <div class="sidebar-wrapped glass-inset">
+        <div class="wrapped-badge">✨ Year-End</div>
+        <h4>Your <span class="js-year">2026</span> Wrapped</h4>
+        <p>See your top streak, category &amp; printable summary.</p>
+        <button type="button" class="btn btn-glow btn-sm btn-block" data-action="open-wrapped">Open Wrapped</button>
+      </div>
+
+      <!-- User Footer -->
+      <div class="sidebar-user glass-inset">
+        <div class="avatar" id="sidebar-avatar">A</div>
+        <div class="user-meta">
+          <strong id="sidebar-display-name">Alex Nova</strong>
+          <span id="sidebar-username">@alex_nova</span>
+        </div>
+        <button type="button" class="icon-btn sm" data-action="logout" title="Log out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-col">
+      <!-- Top Glass Header -->
+      <header class="topbar glass-panel">
+        <div class="topbar-left">
+          <button type="button" class="mobile-brand" data-route="dashboard">
+            <span class="brand-mark xs">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="10" fill="url(#brandGrad)" />
+                <path d="M16 6L18.7 13.3L26 16L18.7 18.7L16 26L13.3 18.7L6 16L13.3 13.3L16 6Z" fill="#fff" />
+              </svg>
+            </span>
+          </button>
+          <div>
+            <h2 id="page-title" class="page-title">Dashboard</h2>
+            <p id="page-subtitle" class="page-subtitle">Your New Year momentum at a glance</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="year-switcher glass-chip">
+            <button type="button" class="year-btn active" data-year="2026">2026</button>
+            <button type="button" class="year-btn" data-year="2027">2027</button>
+          </div>
+
+          <button type="button" class="streak-chip glass-chip" data-route="goals" title="Active Streak">
+            <span class="flame">🔥</span>
+            <span id="topbar-streak">0d</span>
+          </button>
+
+          <button type="button" class="icon-btn glass-chip" id="notif-btn" title="Reminders &amp; Cheers">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="notif-dot" id="notif-dot"></span>
+          </button>
+
+          <button type="button" class="icon-btn glass-chip" data-action="toggle-theme" title="Switch Theme">
+            <span class="theme-icon"></span>
+          </button>
+
+          <button type="button" class="btn btn-primary btn-sm hide-xs" data-action="open-goal-modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>New Goal</span>
+          </button>
+
+          <button type="button" class="icon-btn glass-chip hide-sm-up" data-action="logout" title="Log out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Notification / Reminder Popover -->
+      <div id="notif-popover" class="notif-popover glass-card hidden">
+        <div class="popover-header">
+          <strong>Reminders &amp; Activity</strong>
+          <button type="button" class="text-link sm" id="mark-notifs-read">Clear dot</button>
+        </div>
+        <div id="notif-list" class="notif-list"></div>
+      </div>
+
+      <!-- Main Route Views -->
+      <main class="view-container">
+        <!-- ======================== 1. DASHBOARD ======================== -->
+        <section id="view-dashboard" class="route-view active">
+          <!-- Hero Welcome Banner -->
+          <div class="hero-banner glass-card">
+            <div class="hero-content">
+              <span class="hero-date-pill" id="dash-date-pill">Saturday, Dec 19, 2026</span>
+              <h1 id="dash-greeting">Welcome back, Alex! ✨</h1>
+              <p id="dash-reminder-line">Check off your remaining goals before midnight to keep your streak alive.</p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary" data-route="goals">Open Daily Checkbox Grid</button>
+                <button type="button" class="btn btn-glass" data-route="compare">Compare with Peers</button>
+              </div>
+            </div>
+            <div class="hero-ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 160 160">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#6366f1" />
+                    <stop offset="1" stop-color="#22c55e" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-track" cx="80" cy="80" r="64" />
+                <circle class="ring-fill" id="dash-today-ring" cx="80" cy="80" r="64" />
+              </svg>
+              <div class="ring-center">
+                <strong id="dash-today-pct">0%</strong>
+                <span>Today</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Stats Grid -->
+          <div class="kpi-grid">
+            <article class="kpi-card glass-card accent-cyan">
+              <div class="kpi-top">
+                <span class="kpi-label">Overall Completion</span>
+                <span class="kpi-icon-box">📊</span>
+              </div>
+              <div class="kpi-value" id="kpi-completion">0%</div>
+              <div class="kpi-foot" id="kpi-completion-sub">Across all active goals</div>
+            </article>
+            <article class="kpi-card glass-card accent-emerald">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Days Checked</span>
+                <span class="kpi-icon-box">✅</span>
+              </div>
+              <div class="kpi-value" id="kpi-total-checks">0</div>
+              <div class="kpi-foot" id="kpi-month-checks">0 in this month</div>
+            </article>
+            <article class="kpi-card glass-card accent-amber">
+              <div class="kpi-top">
+                <span class="kpi-label">Best Active Streak</span>
+                <span class="kpi-icon-box">🔥</span>
+              </div>
+              <div class="kpi-value" id="kpi-active-streak">0d</div>
+              <div class="kpi-foot" id="kpi-longest-streak">Longest ever: 0d</div>
+            </article>
+            <article class="kpi-card glass-card accent-pink">
+              <div class="kpi-top">
+                <span class="kpi-label">Strongest Goal</span>
+                <span class="kpi-icon-box">🏆</span>
+              </div>
+              <div class="kpi-value kpi-value-sm" id="kpi-top-goal">—</div>
+              <div class="kpi-foot" id="kpi-top-goal-sub">Start checking in today</div>
+            </article>
+          </div>
+
+          <!-- Quick Add Goal Bar -->
+          <form id="quick-add-form" class="quick-add glass-card">
+            <span class="quick-add-badge">+ Quick Goal</span>
+            <input id="quick-goal-title" type="text" placeholder="Add a New Year goal (e.g., Read 20 pages daily)..." required />
+            <select id="quick-goal-category" aria-label="Category">
+              <option value="Health">Health</option>
+              <option value="Career">Career</option>
+              <option value="Finance">Finance</option>
+              <option value="Learning">Learning</option>
+              <option value="Mindfulness">Mindfulness</option>
+              <option value="Creative">Creative</option>
+            </select>
+            <select id="quick-goal-priority" aria-label="Priority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Add</button>
+          </form>
+
+          <!-- Main Two-Column Grid -->
+          <div class="dash-grid">
+            <!-- Today's Quick Check-Ins -->
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Today's Quick Check-Ins</h3>
+                  <p class="muted">Click any circle to update streaks &amp; every chart live</p>
+                </div>
+                <span class="chip-pill" id="dash-today-fraction">0 / 0</span>
+              </div>
+              <div id="dash-today-list" class="today-list"></div>
+            </div>
+
+            <!-- Momentum Sparkline + Streaks -->
+            <div class="stack-col">
+              <div class="glass-card panel-card">
+                <div class="panel-header">
+                  <div>
+                    <h3>14-Day Momentum</h3>
+                    <p class="muted">Daily completion % across your goals</p>
+                  </div>
+                  <button type="button" class="text-link sm" data-route="analytics">Full Analytics →</button>
+                </div>
+                <div id="dash-sparkline" class="chart-box spark-box"></div>
+              </div>
+
+              <div class="glass-card panel-card">
+                <div class="panel-header">
+                  <div>
+                    <h3>Streak Milestone Badges</h3>
+                    <p class="muted">Earned through unbroken daily check-ins</p>
+                  </div>
+                </div>
+                <div id="dash-badges" class="badges-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Health Bars + Weekly Digest -->
+          <div class="dash-grid-equal">
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Category Progress</h3>
+                  <p class="muted">Completion rate across life areas</p>
+                </div>
+              </div>
+              <div id="dash-category-bars" class="cat-bars"></div>
+            </div>
+
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Weekly Progress Digest</h3>
+                  <p class="muted">Auto-generated recap of your last 7 days</p>
+                </div>
+                <span class="chip-pill accent">Live</span>
+              </div>
+              <div id="dash-weekly-digest" class="digest-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================== 2. MY GOALS & DAILY CHECKBOX GRID ======================== -->
+        <section id="view-goals" class="route-view">
+          <!-- Controls Toolbar -->
+          <div class="glass-card toolbar-card">
+            <div class="toolbar-row">
+              <div class="input-wrap search-wrap">
+                <svg class="svg-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input id="goals-search" type="text" placeholder="Search goals or descriptions..." />
+              </div>
+
+              <select id="goals-filter-category" class="glass-select" aria-label="Filter category">
+                <option value="All">All Categories</option>
+                <option value="Health">Health</option>
+                <option value="Career">Career</option>
+                <option value="Finance">Finance</option>
+                <option value="Learning">Learning</option>
+                <option value="Mindfulness">Mindfulness</option>
+                <option value="Creative">Creative</option>
+              </select>
+
+              <select id="goals-filter-priority" class="glass-select" aria-label="Filter priority">
+                <option value="All">All Priorities</option>
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+
+              <select id="goals-sort" class="glass-select" aria-label="Sort goals">
+                <option value="priority">Sort: Priority</option>
+                <option value="streak">Sort: Highest Streak</option>
+                <option value="completion">Sort: Completion %</option>
+                <option value="title">Sort: Title (A–Z)</option>
+              </select>
+
+              <button type="button" class="btn btn-glass btn-sm" id="jump-today-btn">Jump to Today</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="open-goal-modal">+ Add Goal</button>
+            </div>
+
+            <!-- Month Tabs (Jan - Dec) -->
+            <div class="month-tabs-wrap">
+              <div id="month-tabs" class="month-tabs" role="tablist" aria-label="Select Month"></div>
+            </div>
+          </div>
+
+          <!-- Monthly Quick Summary Bar -->
+          <div class="month-summary-strip">
+            <div class="strip-stat glass-chip">
+              <span class="muted">Active Month</span>
+              <strong id="grid-month-label">December 2026</strong>
+            </div>
+            <div class="strip-stat glass-chip">
+              <span class="muted">Check-Ins</span>
+              <strong id="grid-month-checks">0 / 0</strong>
+            </div>
+            <div class="strip-stat glass-chip">
+              <span class="muted">Month Rate</span>
+              <strong id="grid-month-rate" class="text-cyan">0%</strong>
+            </div>
+            <div class="strip-stat glass-chip hint-chip">
+              <span>💡 Tip: Click any box to check off &amp; update all analytics instantly</span>
+            </div>
+          </div>
+
+          <!-- Dedicated All-Dates & Days Checkbox Grid -->
+          <div class="glass-card grid-card">
+            <div id="goals-grid-scroll" class="goals-grid-scroll">
+              <div id="goals-grid-table" class="goals-grid-table"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================== 3. ANALYTICS HUB ======================== -->
+        <section id="view-analytics" class="route-view">
+          <div class="analytics-header-row">
+            <div class="segmented-control glass-chip" id="analytics-timeframe">
+              <button type="button" class="seg-btn" data-tf="weekly">Weekly</button>
+              <button type="button" class="seg-btn" data-tf="monthly">Monthly</button>
+              <button type="button" class="seg-btn active" data-tf="yearly">All 12 Months</button>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-glass btn-sm" data-action="export-csv">
+                Export CSV
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="print-report">
+                Export PDF Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Metrics -->
+          <div class="kpi-grid">
+            <article class="kpi-card glass-card accent-cyan">
+              <span class="kpi-label">Period Completion</span>
+              <div class="kpi-value" id="an-kpi-pct">0%</div>
+              <div class="kpi-foot" id="an-kpi-period-label">Full year (Jan–Dec)</div>
+            </article>
+            <article class="kpi-card glass-card accent-emerald">
+              <span class="kpi-label">Boxes Checked</span>
+              <div class="kpi-value" id="an-kpi-checked">0</div>
+              <div class="kpi-foot" id="an-kpi-possible">of 0 scheduled</div>
+            </article>
+            <article class="kpi-card glass-card accent-amber">
+              <span class="kpi-label">Longest Unbroken Streak</span>
+              <div class="kpi-value" id="an-kpi-streak">0d</div>
+              <div class="kpi-foot" id="an-kpi-streak-goal">—</div>
+            </article>
+            <article class="kpi-card glass-card accent-violet">
+              <span class="kpi-label">Top Performing Goal</span>
+              <div class="kpi-value kpi-value-sm" id="an-kpi-best">—</div>
+              <div class="kpi-foot" id="an-kpi-best-sub">Highest completion rate</div>
+            </article>
+          </div>
+
+          <!-- Unified Progress Graph -->
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>Unified Progress Graph</h3>
+                <p class="muted" id="an-main-chart-sub">Daily checkbox completion trajectory across all 12 months (January–December)</p>
+              </div>
+              <div class="chart-pill-legend">
+                <span><i style="background:#22d3ee"></i>Completion %</span>
+                <span><i style="background:#a855f7"></i>Target 75%</span>
+              </div>
+            </div>
+            <div id="analytics-main-chart" class="chart-box main-chart-box"></div>
+          </div>
+
+          <!-- Status & Category Pie Charts -->
+          <div class="dash-grid-equal">
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Check-In Status Breakdown</h3>
+                  <p class="muted">Completed vs. missed vs. upcoming check-ins</p>
+                </div>
+              </div>
+              <div id="analytics-status-pie" class="pie-container"></div>
+            </div>
+
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Goal Category Distribution</h3>
+                  <p class="muted">Share of your goals across life categories</p>
+                </div>
+              </div>
+              <div id="analytics-category-pie" class="pie-container"></div>
+            </div>
+          </div>
+
+          <!-- Per-Goal Performance Breakdown -->
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>Goal-by-Goal Performance</h3>
+                <p class="muted">Live completion rate, active streaks &amp; milestone tier per goal</p>
+              </div>
+            </div>
+            <div id="analytics-goal-breakdown" class="goal-perf-list"></div>
+          </div>
+        </section>
+
+        <!-- ======================== 4. COMPARE USERS ======================== -->
+        <section id="view-compare" class="route-view">
+          <!-- Username Lookup Bar -->
+          <div class="glass-card panel-card compare-search-card">
+            <div class="panel-header">
+              <div>
+                <h3>Find &amp; Compare Users</h3>
+                <p class="muted">Add one or more usernames to plot everyone together on one color-coded graph</p>
+              </div>
+              <div class="segmented-control glass-chip" id="compare-timeframe">
+                <button type="button" class="seg-btn" data-tf="weekly">Weekly</button>
+                <button type="button" class="seg-btn" data-tf="monthly">Monthly</button>
+                <button type="button" class="seg-btn active" data-tf="yearly">All 12 Months</button>
+              </div>
+            </div>
+
+            <div class="compare-search-row">
+              <div class="autocomplete-wrap">
+                <div class="input-wrap">
+                  <span class="input-icon">@</span>
+                  <input id="compare-search-input" type="text" placeholder="Search a registered username..." autocomplete="off" />
+                </div>
+                <div id="compare-suggestions" class="suggestions-dropdown glass-card hidden"></div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="compare-add-btn">Add User</button>
+              <button type="button" class="btn btn-glass btn-sm" id="compare-add-all-btn">Add All Peers</button>
+            </div>
+
+            <!-- Active User Chips -->
+            <div id="compare-chips" class="chips-wrap"></div>
+          </div>
+
+          <!-- Single Unified Color-Coded Multi-User Line Graph -->
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>Multi-User Progress Comparison</h3>
+                <p class="muted" id="compare-chart-sub">Each user has a distinct color line — hover any point to compare or click a legend pill to spotlight</p>
+              </div>
+            </div>
+            <div id="compare-legend" class="compare-legend"></div>
+            <div id="compare-main-chart" class="chart-box main-chart-box"></div>
+          </div>
+
+          <!-- Leaderboard + Accountability Cheers (Kudos) -->
+          <div class="dash-grid">
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Friendly Accountability Standings</h3>
+                  <p class="muted">Send a quick Cheer or Nudge to keep friends motivated</p>
+                </div>
+              </div>
+              <div id="compare-leaderboard" class="leaderboard-list"></div>
+            </div>
+
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Kudos &amp; Cheer Feed</h3>
+                  <p class="muted">Recent cheers and nudges shared</p>
+                </div>
+              </div>
+              <div id="kudos-feed" class="kudos-feed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================== 5. PROFILE & SETTINGS ======================== -->
+        <section id="view-profile" class="route-view">
+          <div class="dash-grid-equal">
+            <!-- Account Overview -->
+            <div class="glass-card panel-card profile-card">
+              <div class="profile-hero">
+                <div class="avatar lg" id="prof-avatar">A</div>
+                <div>
+                  <h3 id="prof-display-name">Alex Nova</h3>
+                  <p class="text-cyan" id="prof-username">@alex_nova</p>
+                  <p class="muted" id="prof-email">alex@lumina.app</p>
+                </div>
+              </div>
+              <div class="prof-stats-row">
+                <div class="glass-inset mini-stat">
+                  <strong id="prof-goal-count">0</strong>
+                  <span>Goals</span>
+                </div>
+                <div class="glass-inset mini-stat">
+                  <strong id="prof-total-checks">0</strong>
+                  <span>Check-ins</span>
+                </div>
+                <div class="glass-inset mini-stat">
+                  <strong id="prof-best-streak">0d</strong>
+                  <span>Best Streak</span>
+                </div>
+              </div>
+              <div class="form-group mt-16">
+                <label for="prof-name-input">Display Name</label>
+                <div class="inline-save-row">
+                  <input id="prof-name-input" type="text" />
+                  <button type="button" class="btn btn-primary btn-sm" id="prof-save-name-btn">Save</button>
+                </div>
+              </div>
+              <div class="prof-actions-row">
+                <button type="button" class="btn btn-glass btn-sm" data-action="open-wrapped">✨ Open Year-End Wrapped</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="logout">Log Out</button>
+              </div>
+            </div>
+
+            <!-- Appearance & Smart Reminders -->
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Appearance &amp; Smart Reminders</h3>
+                  <p class="muted">Customize your glass theme and daily nudges</p>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Glass Theme</strong>
+                  <p class="muted">Switch between Midnight Aurora &amp; Morning Prism</p>
+                </div>
+                <button type="button" class="btn btn-glass btn-sm" data-action="toggle-theme" id="prof-theme-btn">Switch Theme</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Daily Check-In Reminder</strong>
+                  <p class="muted">In-app alert before midnight for unchecked boxes</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="pref-daily-reminder" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Reminder Time</strong>
+                  <p class="muted">Preferred evening check-in nudge time</p>
+                </div>
+                <input type="time" id="pref-reminder-time" class="glass-input-sm" value="21:00" />
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Weekly Progress Digest</strong>
+                  <p class="muted">Show weekly summary recap in Dashboard &amp; alerts</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="pref-weekly-digest" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Celebration Effects</strong>
+                  <p class="muted">Confetti burst on milestones &amp; 100% days</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="pref-confetti" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Export & Streak Badges -->
+          <div class="dash-grid-equal">
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Earned Streak Badges</h3>
+                  <p class="muted">Celebrate every consistency milestone</p>
+                </div>
+              </div>
+              <div id="prof-badges" class="badges-grid"></div>
+            </div>
+
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Data &amp; Export Center</h3>
+                  <p class="muted">Download your full progress history anytime</p>
+                </div>
+              </div>
+              <div class="export-stack">
+                <button type="button" id="install-app-btn" class="btn btn-primary btn-block justify-between hidden">
+                  <span>Install Lumina App</span>
+                  <span>Add to Device</span>
+                </button>
+                <button type="button" class="btn btn-glass btn-block justify-between" data-action="export-csv">
+                  <span>Export Complete Check-Ins as CSV</span>
+                  <span class="text-cyan">Download .csv</span>
+                </button>
+                <button type="button" class="btn btn-glass btn-block justify-between" data-action="print-report">
+                  <span>Print / Save Analytics Report as PDF</span>
+                  <span class="text-pink">Open PDF Print</span>
+                </button>
+                <button type="button" class="btn btn-glass btn-block justify-between" data-action="open-wrapped">
+                  <span>View Year-End "Wrapped" Highlights</span>
+                  <span class="text-amber">Launch ✨</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav glass-panel" aria-label="Mobile navigation">
+      <button type="button" class="mob-item active" data-route="dashboard">
+        <span>🏠</span><small>Home</small>
+      </button>
+      <button type="button" class="mob-item" data-route="goals">
+        <span>☑️</span><small>Goals</small>
+      </button>
+      <button type="button" class="mob-item" data-route="analytics">
+        <span>📈</span><small>Analytics</small>
+      </button>
+      <button type="button" class="mob-item" data-route="compare">
+        <span>👥</span><small>Compare</small>
+      </button>
+      <button type="button" class="mob-item" data-route="profile">
+        <span>⚙️</span><small>Profile</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ======================== MODALS ======================== -->
+  <!-- Add / Edit Goal Modal -->
+  <div id="goal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3 id="goal-modal-title">Create New Year Goal</h3>
+        <button type="button" class="icon-btn sm" data-close-modal="goal-modal">✕</button>
+      </div>
+      <form id="goal-form">
+        <input type="hidden" id="goal-id" />
+        <div class="form-group">
+          <label for="goal-title">Goal Title</label>
+          <input id="goal-title" type="text" placeholder="e.g., Run 5K three times a week" required />
+        </div>
+        <div class="form-group">
+          <label for="goal-desc">Short Description</label>
+          <textarea id="goal-desc" rows="2" placeholder="Why this goal matters to you..."></textarea>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="goal-category">Category</label>
+            <select id="goal-category">
+              <option value="Health">Health</option>
+              <option value="Career">Career</option>
+              <option value="Finance">Finance</option>
+              <option value="Learning">Learning</option>
+              <option value="Mindfulness">Mindfulness</option>
+              <option value="Creative">Creative</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="goal-priority">Priority Level</label>
+            <select id="goal-priority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="goal-milestones">Sub-Tasks / Milestones <span class="muted">(optional, one per line)</span></label>
+          <textarea id="goal-milestones" rows="3" placeholder="Buy running shoes&#10;Complete first 5K under 30m&#10;Join local weekend run club"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-glass" data-close-modal="goal-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="goal-submit-btn">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Password Reset Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-card sm-modal">
+      <div class="modal-header">
+        <h3>Reset Password</h3>
+        <button type="button" class="icon-btn sm" data-close-modal="reset-modal">✕</button>
+      </div>
+      <form id="reset-form">
+        <p class="muted mb-12">Enter your account email or username to send a password reset link (simulated locally).</p>
+        <div class="form-group">
+          <label for="reset-identifier">Email or Username</label>
+          <input id="reset-identifier" type="text" placeholder="you@example.com or username" required />
+        </div>
+        <div class="form-group">
+          <label for="reset-new-pass">Set New Password</label>
+          <input id="reset-new-pass" type="password" minlength="6" placeholder="Minimum 6 characters" required />
+        </div>
+        <p id="reset-error" class="form-error hidden"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-glass" data-close-modal="reset-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Year-End Wrapped Modal -->
+  <div id="wrapped-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="wrapped-card glass-card">
+      <button type="button" class="icon-btn sm wrapped-close" data-close-modal="wrapped-modal">✕</button>
+      <div class="wrapped-glow" aria-hidden="true"></div>
+      <div class="wrapped-content" id="wrapped-body"></div>
+      <div class="wrapped-actions">
+        <button type="button" class="btn btn-glass btn-sm" data-action="export-csv">Download CSV</button>
+        <button type="button" class="btn btn-primary btn-sm" data-action="print-report">Save PDF Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Interactive Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip hidden" aria-hidden="true"></div>
+
+  <script src="data.js?v=8" defer></script>
+  <script src="charts.js?v=8" defer></script>
+  <script src="app.js?v=8" defer></script>
+</body>
+</html>
